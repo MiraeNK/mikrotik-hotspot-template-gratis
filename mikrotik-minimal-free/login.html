@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login WiFi — $(identity)</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,sans-serif;background:#f8fafc;color:#0f172a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+    .card{width:100%;max-width:360px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px}
+    h1{font-size:18px;margin-bottom:4px}
+    p{font-size:13px;color:#64748b;margin-bottom:16px}
+    input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:15px;margin-bottom:10px}
+    button{width:100%;border:0;background:#0f172a;color:#fff;padding:12px;border-radius:9px;font-weight:700;cursor:pointer}
+    .err{background:#fef2f2;color:#b91c1c;padding:9px;border-radius:8px;font-size:12px;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WiFi Hotspot</h1>
+    <p>Masukkan kode voucher untuk terhubung.</p>
+    $(if error)<div class="err">$(error)</div>$(endif)
+    <form name="login" action="$(link-login-only)" method="post">
+      <input type="hidden" name="dst" value="$(link-orig)" />
+      <input name="username" type="text" value="$(username)" placeholder="Kode Voucher" required oninput="this.form.password.value=this.value" />
+      <input name="password" type="hidden" />
+      <button type="submit">Masuk</button>
+    </form>
+  </div>
+</body>
+</html>
